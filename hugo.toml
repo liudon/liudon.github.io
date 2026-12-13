@@ -23,8 +23,6 @@ defaultContentLanguage = "zh-cn"
   [languages.en.params]
     description = "Life is a process of flowing."
     keywords = ["Liudon", "blog", "engineering", "tech", "life"]
-    [languages.en.params.sponsor]
-      bio = "If this helped, feel free to buy me a coffee"
     [languages.en.params.twikoo]
       lang = "en"
 
@@ -142,11 +140,19 @@ defaultContentLanguage = "zh-cn"
   weight = 4
   [languages.zh-cn.menu.main.params]
     target = "_top"
+[[languages.zh-cn.menu.main]]
+  name = "About"
+  pageRef = "/about/"
+  weight = 5
 
 [[languages.en.menu.main]]
   name = "Posts"
   pageRef = "/posts/"
   weight = 1
+[[languages.en.menu.main]]
+  name = "About"
+  pageRef = "/about/"
+  weight = 2
 
 [markup]
   [markup.goldmark]
@@ -171,15 +177,3 @@ defaultContentLanguage = "zh-cn"
     disable = true
   [cascade.target]
     kind = "{taxonomy,term}"
-
-[params.sponsor]
-  enable = true
-  bio = "如果觉得有用，欢迎请我喝杯咖啡"
-
-  [[params.sponsor.wallets]]
-    img = "/wechat-qr.png"
-    title = "[01] WeChat" # optional; omitted captions stay hidden
-
-  [[params.sponsor.wallets]]
-    img = "/alipay-qr.png"
-    title = "[02] Alipay"

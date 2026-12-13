@@ -19,6 +19,7 @@ show_pagination: false
 站点名称：流动
 站点地址：https://liudon.com
 站点LOGO：https://liudon.com/avatar.png
+站点描述：生活就是一个流动的过程
 ```
 
 申请友链时，请提供以下信息：
