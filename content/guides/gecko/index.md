@@ -3,7 +3,7 @@ title: "Gecko：macOS 录屏工具开发实践"
 description: "Gecko macOS 原生录屏工具开发指南，涵盖 ScreenCaptureKit、跨桌面录制、Pulse 优化、自动化测试，以及 Safari / Chrome 视频区域黑屏与 WebKit 可见性机制分析。"
 ascii: "GECKO"
 date: 2026-11-11T15:55:00+08:00
-weight: 4
+weight: 5
 show_meta: false
 disable_comments: true
 show_pagination: false

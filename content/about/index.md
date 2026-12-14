@@ -40,7 +40,7 @@ show_pagination: false
 
 ![博客整体架构图](blog-architecture.png)
 
-经过一系列的优化折腾，博客当前已经可以做到秒开，完整的搭建、部署与加速演进记录整理在[《Hugo 博客搭建、部署与优化实践》](/guides/hugo-blog/)指南中。
+经过一系列的优化折腾，博客当前已经可以做到秒开，完整的加速方案整理在[《静态博客全链路加速实战》](/guides/blog-acceleration/)，建站与部署维护记录见[《Hugo 博客搭建、部署与维护》](/guides/hugo-blog/)。
 
 ## 版权声明
 

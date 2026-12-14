@@ -3,7 +3,7 @@ title: "博客时光机"
 description: "博客时光机项目的完整演进记录。涵盖 IPFS 历史快照、时光机 1.0 的随机穿越，以及 Macintosh 可视时间线 2.0 的设计与实现。"
 ascii: "TIMEMACHINE"
 date: 2026-09-27T00:00:00+08:00
-weight: 2
+weight: 3
 show_meta: false
 disable_comments: true
 show_pagination: false
@@ -23,4 +23,4 @@ tree:
 
 时光机建立在博客的 IPFS 发布链路之上，相关部署与维护记录整理在：
 
-→ [Hugo 博客搭建、部署与优化实践](/guides/hugo-blog/)
+→ [Hugo 博客搭建、部署与维护](/guides/hugo-blog/)

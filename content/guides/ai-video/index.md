@@ -3,7 +3,7 @@ title: "AI 口播视频生成实践"
 description: "AI 口播视频生成的实战参考。涵盖音色克隆与对口型方案的部署和对比，以及 VideoRemaker 的产品实现。"
 ascii: "AI-VIDEO"
 date: 2026-09-27T00:00:00+08:00
-weight: 3
+weight: 4
 show_meta: false
 disable_comments: true
 show_pagination: false
