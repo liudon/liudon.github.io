@@ -40,7 +40,7 @@ For visitor routing, the main domain `liudon.com` uses DNSPod geo-routing: traff
 
 ![Blog overall architecture diagram](blog-architecture.png)
 
-The full record of building, deploying, and accelerating this blog is collected in [Hugo Blog Setup, Deployment & Optimization Guide](/guides/hugo-blog/) (in Chinese).
+After rounds of performance tuning, pages now load near-instantly. The full record of building, deploying, and accelerating this blog is collected in [Hugo Blog Setup, Deployment & Optimization Guide](/guides/hugo-blog/) (in Chinese).
 
 ## Copyright
 
@@ -50,8 +50,6 @@ The full record of building, deploying, and accelerating this blog is collected 
 ## Support the Author
 
 If my writing helped you out, feel free to buy me a coffee.
-
-Leave your name in the note if you'd like — I'll add it to the sponsor list below.
 
 Writing takes time and care. Thank you for the support!
 
