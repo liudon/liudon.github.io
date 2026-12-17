@@ -2,7 +2,7 @@
 title: "About"
 description: "Everything about this site."
 date: 2019-01-10T14:11:09+08:00
-lastmod: 2026-12-14T01:17:00+08:00
+lastmod: 2026-12-17T16:34:13+08:00
 show_meta: false
 show_pagination: false
 ---
@@ -25,7 +25,7 @@ Because my name sounds just like *liúdòng* ("flowing" in Chinese), I registere
 
 Along the way, I went through [having `liudon.org` stolen and recovering it](https://www.liudon.org/1255.html) (in Chinese), picked up `liudon.xyz`, and in 2022 finally [acquired `liudon.com` after an eleven-year wait](/posts/%E5%8D%81%E4%B8%80%E5%B9%B4%E7%9A%84%E7%AD%89%E5%BE%85%E7%BB%88%E4%BA%8E%E6%8B%BF%E5%88%B0%E4%BA%86liudon.com%E5%9F%9F%E5%90%8D/) (in Chinese). The old blog at `liudon.org` is now archived and no longer updated.
 
-This blog is where I share hands-on engineering notes and slices of personal life. Feel free to subscribe via [RSS](/en/index.xml).
+This blog is where I share hands-on engineering notes and slices of personal life. Feel free to subscribe via RSS: `https://liudon.com/en/index.xml`
 
 You can also reach or find me here:
 

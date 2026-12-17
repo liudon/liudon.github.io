@@ -2,7 +2,7 @@
 title: "关于"
 description: "关于本站的一切。"
 date: 2019-01-10T14:11:09+08:00
-lastmod: 2026-12-14T01:17:00+08:00
+lastmod: 2026-12-17T15:44:47+08:00
 show_meta: false
 show_pagination: false
 ---
@@ -25,7 +25,7 @@ show_pagination: false
 
 后来经历过一次 [`liudon.org` 域名被盗找回](https://www.liudon.org/1255.html)的波折，又陆续添了 `liudon.xyz`，直到 2022 年才终于如愿[拿下心心念念的 `liudon.com`](/posts/%E5%8D%81%E4%B8%80%E5%B9%B4%E7%9A%84%E7%AD%89%E5%BE%85%E7%BB%88%E4%BA%8E%E6%8B%BF%E5%88%B0%E4%BA%86liudon.com%E5%9F%9F%E5%90%8D/)。原来的 `liudon.org` 老博客目前已归档，不再更新。
 
-博客主要用于分享开发实践、记录个人生活，欢迎订阅 [RSS](/index.xml)。
+博客主要用于分享开发实践、记录个人生活，欢迎通过 RSS 订阅：`https://liudon.com/index.xml`
 
 你也可以通过以下方式联系或找到我：
 
