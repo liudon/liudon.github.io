@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "digest": "sha256:f16c42b569d220336be19e9e320bfe68c2af816ee27f726af7c1586e9d65cacc",
-  "cid": "bafybeicpnhgjf6jsasjdlwiwaxgmbvtcyuzq7p74qhfus74sq54fbfems4",
+  "digest": "sha256:371cd75136164536b5a46c159539d96876b2ba310ed0233f217ce2ebbb83225b",
+  "cid": "bafybeih5qx5akphcuhy5wjmvusjpj3seolfdikhotexrbduscfbehjxz7u",
   "cid_profile": "unixfs-v1-2025",
   "source_commit": "bedd7fcd4027c1ed0f0fb4c0727f04f22c7a9b7c",
-  "deployed_at": "2026-12-17T08:39:51Z",
-  "workflow_run_id": 50011799610,
+  "deployed_at": "2026-12-18T07:53:53Z",
+  "workflow_run_id": 50251494575,
   "workflow_run_attempt": 1
 }
