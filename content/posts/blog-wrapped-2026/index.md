@@ -10,13 +10,14 @@ tags:
 keywords:
   - "Blog Wrapped"
   - "博客年度报告"
+  - "年度博客报告"
   - "博客年终总结"
   - "独立博客"
 ---
 
 每到年底，就会有各种各样的年度报告总结。前几天刚好刷到一个 [GitHub 年报](https://git-wrapped.com)，效果挺好。
 
-于是用 AI 做了个 **Blog Wrapped**。目前已经上线并完整开源，欢迎在写博客的朋友去试试看：
+于是用 AI 做了个 **Blog Wrapped**，可以快速生成一份属于自己的年度博客报告。目前已经上线并完整开源，欢迎在写博客的朋友去试试看：
 
 - 在线体验：**[https://blog-wrapped.liudon.xyz](https://blog-wrapped.liudon.xyz)**
 - 我的 2026 年报：**[流动 · 2026 年度报告](https://blog-wrapped.liudon.xyz/?blog=liudon.com&year=2026)**
