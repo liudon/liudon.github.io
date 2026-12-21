@@ -59,7 +59,7 @@ keywords:
 
 ---
 
-准备写博客年度总结的各位，欢迎到 [blog-wrapped.liudon.xyz](https://blog-wrapped.liudon.xyz) 看看自己的 2026 年度报告。
+准备写博客年度总结的各位，欢迎到 [blog-wrapped.liudon.xyz](https://blog-wrapped.liudon.xyz) 看看自己的 2026 年度报告；如果想顺手测测自己的博客值多少钱，还可以试试姐妹项目 **[Blog Worth](https://liudon.com/posts/blog-worth/)**。
 
 如果碰到抓不到订阅源或者统计有偏差的博客，欢迎在评论区反馈。
 
