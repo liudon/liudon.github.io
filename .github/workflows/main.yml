@@ -52,7 +52,14 @@ jobs:
 
       - name: Checkout submodules
         if: github.event_name != 'schedule'
-        run: git submodule update --init --recursive --remote -- themes/terminal
+        env:
+          GH_TOKEN: ${{ secrets.TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            submodule update --init --recursive --remote -- themes/terminal
 
       - name: Get twikoo version
         if: github.event_name != 'schedule'
