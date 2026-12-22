@@ -83,12 +83,22 @@ const AVIF_PICTURE_QUALITY = 55;
 const WATERMARK_TEXT =
     "@liudon\nhttps://liudon.com";
 
-const WATERMARK_COLOR =
-    "#909090";
+const WATERMARK_TEXT_SINGLELINE =
+    "@liudon · https://liudon.com";
 
 const WATERMARK_POINTSIZE = 48;
 
-const WATERMARK_BOTTOM = 20;
+const WATERMARK_FLAT_HEIGHT = 200;
+
+const WATERMARK_FLAT_POINTSIZE = 18;
+
+const WATERMARK_MIN_POINTSIZE = 8;
+
+const WATERMARK_LIGHT_LUMINANCE = 150;
+
+const WATERMARK_HIGH_CONTRAST_STDEV = 45;
+
+const WATERMARK_VERSION = 2;
 
 
 // ============================================================
@@ -419,21 +429,26 @@ function getOrientedDimensions(metadata) {
 // Watermark
 // ============================================================
 
-async function createWatermark(
-    targetWidth
+function escapePangoMarkup(text) {
+
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+
+async function renderWatermarkText(
+    text,
+    color,
+    alpha,
+    pointSize,
+    maxWidth
 ) {
 
-    // 防止小图中文字宽度超过图片。
-
-    const maxWidth =
-        Math.max(
-            1,
-            targetWidth - 20
-        );
-
     const markup =
-        `<span foreground="${WATERMARK_COLOR}">` +
-        WATERMARK_TEXT +
+        `<span foreground="${color}" alpha="${alpha}">` +
+        escapePangoMarkup(text) +
         "</span>";
 
     return await sharp({
@@ -442,7 +457,7 @@ async function createWatermark(
                 markup,
 
             font:
-                `Architects Daughter ${WATERMARK_POINTSIZE}`,
+                `Architects Daughter ${pointSize}`,
 
             fontfile:
                 FONT,
@@ -464,6 +479,432 @@ async function createWatermark(
         .toBuffer({
             resolveWithObject: true,
         });
+}
+
+
+function measureRegionLuminance(
+    data,
+    imgW,
+    imgH,
+    channels,
+    left,
+    top,
+    w,
+    h
+) {
+
+    const x0 = Math.max(0, Math.min(imgW - 1, Math.round(left)));
+    const y0 = Math.max(0, Math.min(imgH - 1, Math.round(top)));
+    const x1 = Math.max(x0 + 1, Math.min(imgW, x0 + Math.round(w)));
+    const y1 = Math.max(y0 + 1, Math.min(imgH, y0 + Math.round(h)));
+
+    let sum = 0;
+    let sumSq = 0;
+    let count = 0;
+
+    for (let y = y0; y < y1; y += 1) {
+
+        const rowOff = y * imgW;
+
+        for (let x = x0; x < x1; x += 1) {
+
+            const idx = (rowOff + x) * channels;
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+            sum += lum;
+            sumSq += lum * lum;
+            count += 1;
+        }
+    }
+
+    if (count === 0) {
+
+        return {
+            meanLum: 128,
+            stdevLum: 0,
+        };
+    }
+
+    const meanLum = sum / count;
+    const variance = Math.max(0, sumSq / count - meanLum * meanLum);
+
+    return {
+        meanLum,
+        stdevLum: Math.sqrt(variance),
+    };
+}
+
+
+async function buildWatermarkOverlay(baseRaw) {
+
+    const {
+        width,
+        height,
+        channels,
+    } = baseRaw.info;
+
+    const isFlat =
+        height < WATERMARK_FLAT_HEIGHT;
+
+    const text =
+        isFlat
+            ? WATERMARK_TEXT_SINGLELINE
+            : WATERMARK_TEXT;
+
+    const margin =
+        isFlat
+            ? 2
+            : Math.max(
+                8,
+                Math.min(
+                    20,
+                    Math.round(height * 0.025)
+                )
+            );
+
+    const maxTextWidth =
+        Math.max(
+            1,
+            width - 2 * margin
+        );
+
+    const availableH =
+        Math.max(
+            1,
+            height - 2 * margin
+        );
+
+    const maxH =
+        isFlat
+            ? Math.max(
+                1,
+                Math.min(
+                    availableH,
+                    Math.max(
+                        25,
+                        Math.min(
+                            28,
+                            Math.round(height * 0.27)
+                        )
+                    )
+                )
+            )
+            : Math.max(
+                1,
+                Math.min(
+                    availableH,
+                    Math.round(height * 0.22)
+                )
+            );
+
+    let pointSize =
+        isFlat
+            ? WATERMARK_FLAT_POINTSIZE
+            : WATERMARK_POINTSIZE;
+
+    let probe =
+        await renderWatermarkText(
+            text,
+            "#ffffff",
+            "100%",
+            pointSize,
+            maxTextWidth
+        );
+
+    if (
+        probe.info.height > maxH ||
+        probe.info.width > maxTextWidth
+    ) {
+
+        const ratio = Math.min(
+            maxH / probe.info.height,
+            maxTextWidth / probe.info.width
+        );
+
+        const scaledPt = Math.max(
+            WATERMARK_MIN_POINTSIZE,
+            Math.floor(pointSize * ratio)
+        );
+
+        if (scaledPt < pointSize) {
+
+            pointSize = scaledPt;
+
+            probe =
+                await renderWatermarkText(
+                    text,
+                    "#ffffff",
+                    "100%",
+                    pointSize,
+                    maxTextWidth
+                );
+        }
+    }
+
+    while (
+        pointSize > WATERMARK_MIN_POINTSIZE &&
+        (
+            probe.info.height > maxH ||
+            probe.info.width > maxTextWidth
+        )
+    ) {
+
+        pointSize -= 1;
+
+        probe =
+            await renderWatermarkText(
+                text,
+                "#ffffff",
+                "100%",
+                pointSize,
+                maxTextWidth
+            );
+    }
+
+    // Last-resort raster fallback only for extreme mini images that still
+    // exceed bounds at WATERMARK_MIN_POINTSIZE.
+    const needsFallbackResize =
+        probe.info.height > maxH ||
+        probe.info.width > maxTextWidth;
+
+    const fitLayer = async (layer) => {
+
+        if (!needsFallbackResize) {
+
+            return layer;
+        }
+
+        return await sharp(layer.data)
+            .resize({
+                width: maxTextWidth,
+                height: maxH,
+                fit: "inside",
+                withoutEnlargement: true,
+            })
+            .png()
+            .toBuffer({
+                resolveWithObject: true,
+            });
+    };
+
+    const fittedProbe = await fitLayer(probe);
+    const wmW = fittedProbe.info.width;
+    const wmH = fittedProbe.info.height;
+
+    const left = Math.max(
+        0,
+        Math.round((width - wmW) / 2)
+    );
+
+    const top = Math.max(
+        0,
+        height - wmH - margin
+    );
+
+    const {
+        meanLum,
+        stdevLum,
+    } = measureRegionLuminance(
+        baseRaw.data,
+        width,
+        height,
+        channels,
+        left,
+        top,
+        wmW,
+        wmH
+    );
+
+    const isLight =
+        meanLum >= WATERMARK_LIGHT_LUMINANCE;
+
+    if (isLight) {
+
+        const fgAlpha =
+            pointSize < 20
+                ? "70%"
+                : "40%";
+
+        const fgLayer = await fitLayer(
+            await renderWatermarkText(
+                text,
+                "#000000",
+                fgAlpha,
+                pointSize,
+                maxTextWidth
+            )
+        );
+
+        if (stdevLum < WATERMARK_HIGH_CONTRAST_STDEV) {
+
+            return {
+                input: fgLayer.data,
+                left,
+                top,
+            };
+        }
+
+        const haloLayer = await fitLayer(
+            await renderWatermarkText(
+                text,
+                "#ffffff",
+                "50%",
+                pointSize,
+                maxTextWidth
+            )
+        );
+
+        const pad = Math.max(
+            0,
+            Math.min(
+                4,
+                Math.floor((width - fgLayer.info.width) / 2),
+                Math.floor((height - fgLayer.info.height) / 2)
+            )
+        );
+
+        const canvasW = fgLayer.info.width + pad * 2;
+        const canvasH = fgLayer.info.height + pad * 2;
+        const offset = pad >= 1 ? 1 : 0;
+
+        const blurredHalo = await sharp({
+            create: {
+                width: canvasW,
+                height: canvasH,
+                channels: 4,
+                background: { r: 0, g: 0, b: 0, alpha: 0 },
+            },
+        })
+            .composite([
+                {
+                    input: haloLayer.data,
+                    left: pad + offset,
+                    top: pad + offset,
+                },
+            ])
+            .blur(0.8)
+            .png()
+            .toBuffer();
+
+        const overlay = await sharp({
+            create: {
+                width: canvasW,
+                height: canvasH,
+                channels: 4,
+                background: { r: 0, g: 0, b: 0, alpha: 0 },
+            },
+        })
+            .composite([
+                {
+                    input: blurredHalo,
+                    left: 0,
+                    top: 0,
+                },
+                {
+                    input: fgLayer.data,
+                    left: pad,
+                    top: pad,
+                },
+            ])
+            .png()
+            .toBuffer();
+
+        return {
+            input: overlay,
+            left: Math.max(0, Math.min(width - canvasW, left - pad)),
+            top: Math.max(0, Math.min(height - canvasH, top - pad)),
+        };
+    }
+
+    const fgAlpha =
+        pointSize < 20
+            ? "70%"
+            : "50%";
+
+    const fgLayer = await fitLayer(
+        await renderWatermarkText(
+            text,
+            "#ffffff",
+            fgAlpha,
+            pointSize,
+            maxTextWidth
+        )
+    );
+
+    const shadowLayer = await fitLayer(
+        await renderWatermarkText(
+            text,
+            "#000000",
+            "28%",
+            pointSize,
+            maxTextWidth
+        )
+    );
+
+    const pad = Math.max(
+        0,
+        Math.min(
+            4,
+            Math.floor((width - fgLayer.info.width) / 2),
+            Math.floor((height - fgLayer.info.height) / 2)
+        )
+    );
+
+    const canvasW = fgLayer.info.width + pad * 2;
+    const canvasH = fgLayer.info.height + pad * 2;
+    const offset = Math.min(pad, pointSize >= 36 ? 2 : 1);
+    const blur = pointSize >= 36 ? 1.5 : 1.0;
+
+    const blurredShadow = await sharp({
+        create: {
+            width: canvasW,
+            height: canvasH,
+            channels: 4,
+            background: { r: 0, g: 0, b: 0, alpha: 0 },
+        },
+    })
+        .composite([
+            {
+                input: shadowLayer.data,
+                left: pad + offset,
+                top: pad + offset,
+            },
+        ])
+        .blur(blur)
+        .png()
+        .toBuffer();
+
+    const overlay = await sharp({
+        create: {
+            width: canvasW,
+            height: canvasH,
+            channels: 4,
+            background: { r: 0, g: 0, b: 0, alpha: 0 },
+        },
+    })
+        .composite([
+            {
+                input: blurredShadow,
+                left: 0,
+                top: 0,
+            },
+            {
+                input: fgLayer.data,
+                left: pad,
+                top: pad,
+            },
+        ])
+        .png()
+        .toBuffer();
+
+    return {
+        input: overlay,
+        left: Math.max(0, Math.min(width - canvasW, left - pad)),
+        top: Math.max(0, Math.min(height - canvasH, top - pad)),
+    };
 }
 
 
@@ -607,11 +1048,19 @@ async function processImage(
 
             WATERMARK_TEXT,
 
-            WATERMARK_COLOR,
+            WATERMARK_TEXT_SINGLELINE,
 
             WATERMARK_POINTSIZE,
 
-            WATERMARK_BOTTOM,
+            WATERMARK_FLAT_HEIGHT,
+
+            WATERMARK_FLAT_POINTSIZE,
+
+            WATERMARK_LIGHT_LUMINANCE,
+
+            WATERMARK_HIGH_CONTRAST_STDEV,
+
+            WATERMARK_VERSION,
         });
 
     const hash =
@@ -772,74 +1221,12 @@ async function processImage(
 
 
     // --------------------------------------------------------
-    // Watermark
-    // --------------------------------------------------------
-
-    let watermark =
-        await createWatermark(
-            targetWidth
-        );
-
-    // 极端小图情况下避免 watermark 高于图片。
-
-    const maxWatermarkHeight =
-        Math.max(
-            1,
-            targetHeight -
-            WATERMARK_BOTTOM
-        );
-
-    if (
-        watermark.info.height >
-        maxWatermarkHeight
-    ) {
-
-        const resized =
-            await sharp(watermark.data)
-                .resize({
-                    height:
-                        maxWatermarkHeight,
-
-                    withoutEnlargement:
-                        true,
-                })
-                .png()
-                .toBuffer({
-                    resolveWithObject:
-                        true,
-                });
-
-        watermark = resized;
-    }
-
-
-    const left =
-        Math.max(
-            0,
-            Math.round(
-                (
-                    targetWidth -
-                    watermark.info.width
-                ) / 2
-            )
-        );
-
-    const top =
-        Math.max(
-            0,
-            targetHeight -
-            watermark.info.height -
-            WATERMARK_BOTTOM
-        );
-
-
-    // --------------------------------------------------------
     // Generate fallback/base
     // --------------------------------------------------------
 
     // Keep a lossless, watermarked pixel buffer. Each output format is
     // encoded independently, without inheriting JPEG fallback artifacts.
-    const prepared = await
+    const baseRaw = await
         sharp(src)
             .rotate()
             .resize({
@@ -855,15 +1242,24 @@ async function processImage(
             .toColourspace(
                 "srgb"
             )
+            .raw()
+            .toBuffer({ resolveWithObject: true });
+
+    const watermarkOverlay =
+        await buildWatermarkOverlay(
+            baseRaw
+        );
+
+    const prepared = await
+        sharp(baseRaw.data, {
+            raw: {
+                width: baseRaw.info.width,
+                height: baseRaw.info.height,
+                channels: baseRaw.info.channels,
+            },
+        })
             .composite([
-                {
-                    input:
-                        watermark.data,
-
-                    left,
-
-                    top,
-                },
+                watermarkOverlay,
             ])
             .raw()
             .toBuffer({ resolveWithObject: true });
