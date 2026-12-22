@@ -57,6 +57,14 @@ function isRedirectStub(relPath, buf) {
   return /http-equiv=(?:"refresh"|refresh)/i.test(text);
 }
 
+function isIndexableHtmlPath(relPath) {
+  if (!relPath.endsWith(".html")) return false;
+  if (/^(?:en\/)?tags\//.test(relPath)) return false;
+  if (/^zh-cn\//.test(relPath)) return false;
+  if (/^(?:en\/)?(?:posts\/)?page\//.test(relPath)) return false;
+  return true;
+}
+
 function walkFiles(dir, baseDir = dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -166,6 +174,7 @@ function computeDiffPlan(publicDir, planFile) {
       purgePaths: [SITE_ORIGIN + "/"],
       purgeUrls: [],
       warmupUrls: [...warmupSet],
+      indexNowUrls: [SITE_ORIGIN + "/", SITE_ORIGIN + "/en/"],
       stats: { updated: -1, added: -1, deleted: -1 },
       probes: { cssPath: currentCssPath, jsPath: currentJsPath, cssOrJsChanged: true, addedHtmlUrl: null },
     };
@@ -173,6 +182,7 @@ function computeDiffPlan(publicDir, planFile) {
     const updatedUrls = new Set();
     const addedUrls = new Set();
     const addedHtmlUrls = [];
+    const indexNowSet = new Set();
     let cssOrJsChanged = false;
     let deletedCount = 0;
 
@@ -183,12 +193,18 @@ function computeDiffPlan(publicDir, planFile) {
         addedUrls.add(url);
         if (relPath.endsWith(".html") && !redirectSet.has(relPath)) {
           addedHtmlUrls.push(url);
+          if (isIndexableHtmlPath(relPath)) {
+            indexNowSet.add(url);
+          }
         }
         if (relPath === currentCssPath?.slice(1) || relPath === currentJsPath?.slice(1)) {
           cssOrJsChanged = true;
         }
       } else if (prevSha !== sha) {
         updatedUrls.add(url);
+        if (isIndexableHtmlPath(relPath) && !redirectSet.has(relPath)) {
+          indexNowSet.add(url);
+        }
         if (relPath === currentCssPath?.slice(1) || relPath === currentJsPath?.slice(1)) {
           cssOrJsChanged = true;
         }
@@ -201,6 +217,9 @@ function computeDiffPlan(publicDir, planFile) {
         deletedCount += 1;
         if (!HASHED_ASSET_RE.test(relPath)) {
           updatedUrls.add(relPathToUrl(relPath));
+        }
+        if (isIndexableHtmlPath(relPath)) {
+          indexNowSet.add(relPathToUrl(relPath));
         }
       }
     }
@@ -260,6 +279,7 @@ function computeDiffPlan(publicDir, planFile) {
       purgePaths,
       purgeUrls,
       warmupUrls: [...warmupSet],
+      indexNowUrls: [...indexNowSet].sort(),
       stats: {
         updated: updatedList.length,
         added: addedList.length,
@@ -279,6 +299,7 @@ function computeDiffPlan(publicDir, planFile) {
     purgeMode: plan.purgeMode,
     purgeUrlCount: plan.purgeUrls.length,
     warmupUrlCount: plan.warmupUrls.length,
+    indexNowUrlCount: plan.indexNowUrls.length,
     stats: plan.stats,
   }));
 }

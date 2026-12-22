@@ -26,8 +26,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   # Push and manual production runs share a group so IPFS state updates cannot race.
@@ -51,11 +49,10 @@ jobs:
         uses: actions/checkout@v6
         with:
           token: ${{ secrets.TOKEN }}
-          submodules: ${{ github.event_name == 'schedule' && 'false' || 'recursive' }}
 
       - name: Checkout submodules
         if: github.event_name != 'schedule'
-        run: git submodule update --init --recursive --remote
+        run: git submodule update --init --recursive --remote -- themes/terminal
 
       - name: Get twikoo version
         if: github.event_name != 'schedule'
@@ -158,13 +155,6 @@ jobs:
           tomllib.loads(content)
           path.write_text(content, encoding="utf-8")
           PY
-
-      # - name: Compress Image
-      #   run: |
-      #     wget 'https://github.com/kornelski/cavif-rs/releases/download/v1.5.4/cavif-1.5.4.zip'
-      #     unzip cavif-1.5.4.zip
-      #     sudo mv ./linux-generic/cavif /bin
-      #     # find ./content/posts/ -type f \( -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" \) -exec cavif {} \;
 
       # ------------------------------------------------------
       # Media cache
@@ -313,7 +303,6 @@ jobs:
       - name: Build
         if: github.event_name != 'schedule'
         run: |
-          ls -l ./
           hugo --gc --minify --cleanDestinationDir
 
           python3 - <<'PY'
@@ -414,33 +403,6 @@ jobs:
             echo "- Target: \`${ORIGIN_VPS_USER}@${ORIGIN_VPS_HOST}:${TARGET_PATH}/\`"
             echo "- Status: synced"
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Easyindex
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        continue-on-error: true
-        env:
-          GOOGLE_INDEXING_API_TOKEN: ${{ secrets.GOOGLE_INDEXING_API_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          EASYINDEX_DIR="${RUNNER_TEMP}/easyindex"
-          rm -rf "$EASYINDEX_DIR"
-          mkdir -p "$EASYINDEX_DIR"
-
-          printf '%s' "$GOOGLE_INDEXING_API_TOKEN" > "${EASYINDEX_DIR}/credentials.json"
-          chmod 600 "${EASYINDEX_DIR}/credentials.json"
-
-          cat <<'CSV' > "${EASYINDEX_DIR}/url.csv"
-          "notification_type","url"
-          "URL_UPDATED","https://liudon.com/"
-          CSV
-
-          curl -fsSL https://github.com/usk81/easyindex-cli/releases/download/v1.0.6/easyindex-cli_1.0.6_linux_amd64.tar.gz \
-            | tar xz -C "$EASYINDEX_DIR"
-          chmod +x "${EASYINDEX_DIR}/easyindex-cli"
-          (cd "$EASYINDEX_DIR" && ./easyindex-cli google -d -c ./url.csv)
-          rm -rf "$EASYINDEX_DIR"
 
       # Keep Hugo's normal robots.txt in the IPFS copy. The public gateway
       # controls snapshot indexing with X-Robots-Tag: noindex, nofollow, noarchive,
@@ -1149,3 +1111,9 @@ jobs:
           CDN_ORIGIN_READY: ${{ steps.vps-sync.outputs.synced == 'true' && '1' || '0' }}
           CDN_ORIGIN_SKIP: ${{ steps.vps-sync.outputs.configured == 'true' && steps.vps-sync.outcome != 'success' && '1' || '0' }}
         run: node .github/scripts/cdn/tencent-cdn-sync.mjs apply "${RUNNER_TEMP}/tencent-cdn-plan.json" "${{ steps.push-timestamp.outputs.epoch || 0 }}"
+
+      - name: Notify IndexNow
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && !cancelled()
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node .github/scripts/seo/indexnow-submit.mjs "${RUNNER_TEMP}/tencent-cdn-plan.json" "static/170c4a64d2bffd9fd5c25d209499a330.txt"
