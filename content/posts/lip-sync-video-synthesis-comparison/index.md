@@ -1,10 +1,10 @@
 ---
-title: "2026年对口型视频合成方案对比：Wav2Lip、VideoReTalking、MuseTalk 部署与实测"
+title: "2026 开源对口型视频方案实测：Wav2Lip、VideoReTalking、MuseTalk 对比"
 slug: "lip-sync-video-synthesis-comparison"
 date: 2026-06-17T15:45:03+08:00
-lastmod: 2026-09-09T00:00:00+08:00
+lastmod: 2026-12-22T00:00:00+08:00
 draft: false
-description: "实测对比 Wav2Lip、VideoReTalking 和 MuseTalk 三种对口型视频合成方案，分析部署难度、推理速度、画面质量和适用场景。"
+description: "RTX 4090 实测对比 Wav2Lip、VideoReTalking 与 MuseTalk 三大开源对口型视频合成方案，附部署步骤、推理速度、画面效果对比与选型结论（MuseTalk 综合最优）。"
 summary: "本文基于 AutoDL RTX 4090 环境，对 Wav2Lip、VideoReTalking 和 MuseTalk 三种对口型视频合成方案进行部署验证和效果对比。"
 tags: 
   - Wav2Lip

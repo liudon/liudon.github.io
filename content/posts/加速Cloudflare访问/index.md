@@ -1,11 +1,21 @@
 ---
 title: "加速Cloudflare访问"
 date: 2024-02-21T20:25:49+08:00
+lastmod: 2026-12-22T00:00:00+08:00
 draft: false
+description: "记录通过国内 CDN 回源 Cloudflare Pages + DNS 双线路解析加速国内访问的方案，以及后续迁移至国内 VPS 静态源站的完整架构演进。"
 tags:
     - Cloudflare
     - 博客优化
+keywords:
+    - Cloudflare 国内加速
+    - Cloudflare 中国访问慢
+    - Cloudflare Pages 国内访问
+    - CDN 双线路解析
+    - 博客加速
 ---
+
+> **2026 年 12 月架构演进**：本文记录的是早期「国内 CDN 跨国回源 Cloudflare Pages」的方案。为了彻底消除冷缓存跨国回源延迟，目前已补齐国内 VPS 静态源站，详见[博客加速实践：补齐国内回源的最后一公里](/posts/hugo-blog-domestic-origin/)；全链路优化合集见[博客加速指南](/guides/blog-acceleration/)。
 
 #### 背景
 

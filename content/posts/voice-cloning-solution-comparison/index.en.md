@@ -1,10 +1,10 @@
 ---
-title: "2026 Voice Cloning Solution Comparison: Deploying & Testing IndexTTS-2, CosyVoice, GPT-SoVITS, Fish Speech, and VoxCPM"
+title: "2026 Open-Source Voice Cloning Benchmark: 5 TTS Models Tested on RTX 4090"
 slug: "voice-cloning-solution-comparison"
-description: "A hands-on comparison of five open-source voice cloning solutions — IndexTTS-2, CosyVoice, GPT-SoVITS, Fish Speech, and VoxCPM — covering deployment steps, troubleshooting, inference speed, audio samples, and selection advice."
+description: "Hands-on RTX 4090 benchmark of IndexTTS-2, CosyVoice, GPT-SoVITS, Fish Speech, and VoxCPM — with deployment steps, audio samples, synthesis latency (down to 7s), and selection advice."
 summary: "A practical deployment and benchmarking guide comparing five mainstream open-source voice cloning solutions on an RTX 4090, complete with troubleshooting notes, audio samples, and selection recommendations."
 date: 2026-05-18T15:19:23+08:00
-lastmod: 2026-12-04T00:00:00+08:00
+lastmod: 2026-12-22T00:00:00+08:00
 draft: false
 tags:
   - "voice-cloning"
@@ -38,6 +38,18 @@ This article compares five mainstream open-source voice cloning solutions — **
 ```text
 Updated June 12, 2026: Added VoxCPM.
 ```
+
+## TL;DR: Benchmark Summary
+
+| Solution | Measured Latency | Summary |
+| --- | --- | --- |
+| IndexTTS-2 | > 2 min | High audio polish, but noticeably slower synthesis |
+| CosyVoice | ~24s | High audio polish |
+| GPT-SoVITS | < 10s | Deployment and listening test verified |
+| Fish Speech | > 1 min (CLI) / > 30s (API) | High audio polish |
+| VoxCPM | ~7s | Easy setup, great audio quality, supports CPU / CUDA / MPS |
+
+For the fastest path to a working setup, **VoxCPM** is currently my top pick. Scroll down for full deployment steps, troubleshooting notes, and side-by-side audio samples.
 
 ## Deployment & Testing
 

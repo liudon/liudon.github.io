@@ -1,10 +1,10 @@
 ---
-title: "2026年音色克隆方案对比：IndexTTS-2、CosyVoice、GPT-SoVITS、Fish Speech、VoxCPM 部署与实测"
+title: "2026 开源音色克隆实测对比：VoxCPM、CosyVoice、Fish Speech 等 5 大方案"
 slug: "voice-cloning-solution-comparison"
-description: "系统对比 IndexTTS-2、CosyVoice、GPT-SoVITS、Fish Speech、VoxCPM 五大音色克隆方案，详解部署步骤、测试方法、硬件要求、CPU 支持、优缺点与选型建议。"
+description: "RTX 4090 同环境部署实测 IndexTTS-2、CosyVoice、GPT-SoVITS、Fish Speech 与 VoxCPM 五大开源音色克隆方案，附真实音频试听对比、合成耗时（最快 7 秒）与选型建议。"
 summary: "一篇讲清楚五套主流音色克隆方案部署、测试、硬件门槛和选型建议的实战文章。"
 date: 2026-05-18T15:19:23+08:00
-lastmod: 2026-09-09T00:00:00+08:00
+lastmod: 2026-12-22T00:00:00+08:00
 draft: false
 tags: 
   - 音色克隆
@@ -40,6 +40,18 @@ keywords:
 ```
 2026年6月12日更新，添加VoxCPM方案。
 ```
+
+## 先看结论：五套方案实测速查
+
+| 方案 | 实测耗时 | 综合表现 |
+| --- | --- | --- |
+| IndexTTS-2 | 2 分钟以上 | 试听完成度较高，但合成耗时明显更长 |
+| CosyVoice | 约 24 秒 | 试听完成度较高 |
+| GPT-SoVITS | 10 秒内 | 已完成部署与试听验证 |
+| Fish Speech | 命令行 1 分钟以上 / API 30 秒以上 | 试听完成度较高 |
+| VoxCPM | 约 7 秒 | 部署简单、试听效果好，支持 CPU / CUDA / MPS |
+
+如果只想快速上手，目前最推荐 **VoxCPM**；想听真实生成音频与完整部署踩坑记录，请继续往下看。
 
 ## 部署验证
 

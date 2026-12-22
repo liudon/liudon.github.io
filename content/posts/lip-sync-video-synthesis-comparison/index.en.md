@@ -1,10 +1,10 @@
 ---
-title: "2026 Lip-Sync Video Synthesis Comparison: Deploying & Testing Wav2Lip, Video-ReTalking, and MuseTalk"
+title: "2026 Open-Source Lip-Sync Benchmark: Wav2Lip vs Video-ReTalking vs MuseTalk"
 slug: "lip-sync-video-synthesis-comparison"
 date: 2026-06-17T15:45:03+08:00
-lastmod: 2026-12-04T00:00:00+08:00
+lastmod: 2026-12-22T00:00:00+08:00
 draft: false
-description: "A hands-on comparison of Wav2Lip (Easy-Wav2Lip + GFPGAN), Video-ReTalking, and MuseTalk on an RTX 4090, analyzing deployment difficulty, inference speed, visual quality, and best-fit scenarios."
+description: "Hands-on RTX 4090 benchmark comparing Wav2Lip (Easy-Wav2Lip + GFPGAN), Video-ReTalking, and MuseTalk — with setup steps, inference speed, video samples, and why MuseTalk leads overall."
 summary: "Deploying and benchmarking three open-source lip-sync video synthesis solutions — Wav2Lip, Video-ReTalking, and MuseTalk — on an AutoDL RTX 4090, with side-by-side video results and selection advice."
 tags:
   - "Wav2Lip"
