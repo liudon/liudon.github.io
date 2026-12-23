@@ -1,6 +1,7 @@
 ---
 title: "Gecko：我做了一个 Mac 应用录制工具"
 date: 2026-11-09T11:42:14+08:00
+lastmod: 2026-12-23T12:15:00+08:00
 draft: false
 description: "从录制指定应用的声音和画面开始，折腾出一个基于 ScreenCaptureKit 的 Mac 菜单栏工具 Gecko。"
 tags:
@@ -98,3 +99,4 @@ Gecko 是一个 macOS 原生菜单栏应用，没有复杂的主窗口，主打�
 - [录屏结束了，声音却少了三秒](/posts/gecko-stop-audio-tail/)
 - [Gecko 录屏音画同步测试设计](/posts/gecko-recording-av-sync/)
 - [开始、取消、停止撞在一起时：Gecko 的录制会话管理](/posts/gecko-recording-session-management/)
+- [从“无法复现”到官方跟进：我发现了一个 macOS 跨桌面录屏 Bug](/posts/macos-offscreen-capture-gap-chromium-webkit/)

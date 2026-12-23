@@ -1,6 +1,7 @@
 ---
 title: "Why Safari Videos Go Black in ScreenCaptureKit Recordings When Switching macOS Spaces"
 date: 2026-11-13T15:05:08+08:00
+lastmod: 2026-12-23T12:15:00+08:00
 draft: false
 slug: "safari-offscreen-video-black"
 description: "Why does Safari video turn black in a Mac window recording after switching Spaces? Local video tests, OBS comparisons, Canvas experiments, WebKit source, and runtime logs reveal the visibility policy behind it."
@@ -19,9 +20,9 @@ keywords:
   - "Canvas drawImage video"
 ---
 
-During application compatibility testing for [Gecko](/posts/gecko-macos-app-recorder/) (in Chinese), I ran into a Safari problem: recording worked while the window was on the current desktop, but switching to another macOS Space made the video region in the recording turn black. Audio continued, and recording did not stop. Returning to the original Space restored the picture.
+During application compatibility testing for [Gecko]({{< relref path="/posts/gecko-macos-app-recorder" lang="en" >}}), I ran into a Safari problem: recording worked while the window was on the current desktop, but switching to another macOS Space made the video region in the recording turn black. Audio continued, and recording did not stop. Returning to the original Space restored the picture.
 
-I had already substantially improved QuickTime's offscreen freezes with [Pulse](/posts/gecko-adaptive-pulse-design/) (in Chinese). This time, Safari's video content disappeared altogether. Adjusting the refresh frequency did not bring it back.
+I had already substantially improved QuickTime's offscreen freezes with [Pulse]({{< relref path="/posts/gecko-adaptive-pulse-design" lang="en" >}}). This time, Safari's video content disappeared altogether. Adjusting the refresh frequency did not bring it back.
 
 {{< video src="safari-offscreen-video-black.mp4" >}}
 
@@ -33,7 +34,7 @@ Was the problem in Gecko, ScreenCaptureKit, or Safari? Why could I still record 
 
 The compatibility test used an online video, with several factors outside my control: player scripts, network loading, cross-origin content, and potentially media protection. A black recording alone could not tell me which part had failed.
 
-I built a local webpage that let Safari play a locally selected video, then recorded that window. The video did not go through a website, download service, or decryption step. I used the reference footage with encoded frame numbers from my [recording test automation work](/posts/gecko-recording-test-automation/) (in Chinese), so that static source content could be distinguished from missing captured content.
+I built a local webpage that let Safari play a locally selected video, then recorded that window. The video did not go through a website, download service, or decryption step. I used the reference footage with encoded frame numbers from my [recording test automation work]({{< relref path="/posts/gecko-recording-test-automation" lang="en" >}}), so that static source content could be distinguished from missing captured content.
 
 A local HTTP server served the page. A file picker supplied the local video, which the page passed to a `<video>` element using a Blob URL.
 
@@ -538,6 +539,10 @@ The private occlusion setting belongs to a WKWebView object in the target proces
 Pulse can improve offscreen frame supply, but it cannot change Safari's internal media visibility. The external screenshot experiments did not restore video either. The cause has been identified, but I have not found a general repair Gecko can enable directly without Safari's cooperation.
 
 The reproduction materials have been submitted as [WebKit #331092](https://bugs.webkit.org/show_bug.cgi?id=331092) and added to Apple Feedback **FB25368989**.
+
+### Update (2026-12-23): WebKit Engineers Investigating an Official Fix
+
+`WebKit #331092` has since been synced to Apple Radar (`rdar://193106428`). After sharing the cross-browser findings and macOS `hasActiveWindowSharingSession` behavior from Chromium `#584503585` in the WebKit Slack `#dev` channel ([thread](https://webkit.slack.com/archives/CU64U6FDW/p1797407993621239)), Apple WebKit media engineer Jer Noble noted that `WKWebView` likely tears down its video decoder when moving to a non-visible Space and acknowledged the off-Space window-capture use case, and Eric Carlson stated that they are investigating an official fix for this scenario. See the full story in [From "Can't Reproduce" to Official Follow-Up: Finding a macOS Off-Space Screen Recording Bug]({{< relref path="/posts/macos-offscreen-capture-gap-chromium-webkit" lang="en" >}}).
 
 ## The clue came from another browser
 

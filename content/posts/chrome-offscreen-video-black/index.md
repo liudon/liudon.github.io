@@ -1,6 +1,7 @@
 ---
 title: "Mac 跨桌面录屏，为什么 Chrome 视频会黑屏"
 date: 2026-11-13T15:05:09+08:00
+lastmod: 2026-12-23T12:15:00+08:00
 draft: false
 slug: "chrome-offscreen-video-black"
 description: "Mac 录制 Chrome 视频，为什么早期切换桌面正常，后来却黑屏？从一条被遗忘的启动参数出发，通过 Pulse 对照、Chromium 源码和媒体 trace，定位窗口遮挡如何抑制视频提交，并解释解码仍在继续时画面为何消失。"
@@ -399,6 +400,8 @@ python3 ~/bisect-builds.py \
 这次提交与前文的源码分析完全吻合：在 `r1582742` 之前，当手动遮挡检测被禁用时，`WebContentsViewCocoa` 会连带关闭包括 macOS 系统遮挡检测在内的**全部**遮挡检测，因此切离 Space 不会将 `WebContents` 标为 `OCCLUDED`，外部 ScreenCaptureKit 窗口录制得以持续拿到更新的视频帧；从 `r1582742` 起，`WebContentsViewCocoa` 始终初始化系统级遮挡检测，切离 Space 后随即触发了前文定位的 `UpdateWebContentsVisibility` → `OnPageHidden` → `VideoFrameSubmitter` 停止提交链路。
 
 目前的单提交二分结果已同步回复至 `media-dev` 与 [Chromium #584503585](https://issues.chromium.org/issues/584503585)，等待 `ScreenCapture` 及相关负责人评估外部 ScreenCaptureKit 窗口捕获与 macOS 遮挡检测之间的交互方案。
+
+**后续进展（2026-12-15）**：`r1582742` 的原作者 Bryan Oltman 在 [`#11`](https://issues.chromium.org/issues/584503585#comment11) 确认了上述二分定位，指出全局关闭 macOS 26+ 遮挡检测的性能与资源代价过高；同时他实测了 AppKit 的 `-[NSWindow hasActiveWindowSharingSession]`（官方语义限定在 SharePlay），发现一旦切到其他 Space，即使外部录制仍在继续，该属性也会变回 `NO`。由于 macOS 缺乏可靠的跨 Space 外部捕获信号，Dale Curtis 在 [`#13`](https://issues.chromium.org/issues/584503585#comment13) 表示外部录屏工具目前可能仍需依赖 `--disable-backgrounding-occluded-windows`，`Chromium #584503585` 最终以 `Won't Fix (Infeasible)` 关闭。完整的上游推动与后续 WebKit 进展，见 [《从“无法复现”到官方跟进：我发现了一个 macOS 跨桌面录屏 Bug》](/posts/macos-offscreen-capture-gap-chromium-webkit/)。
 
 ## 兜了一圈，终于找到原因
 

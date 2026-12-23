@@ -1,6 +1,7 @@
 ---
 title: "Why Chrome Videos Go Black in ScreenCaptureKit Recordings When Switching macOS Spaces"
 date: 2026-11-13T15:05:09+08:00
+lastmod: 2026-12-23T12:15:00+08:00
 draft: false
 slug: "chrome-offscreen-video-black"
 description: "Why did Chrome window recording work across macOS Spaces, then start showing black video? A forgotten launch flag, Pulse comparisons, Chromium source, and a media trace reveal suppressed video submission while decoding continues."
@@ -21,7 +22,7 @@ keywords:
 
 In [the Safari article]({{< relref path="/posts/safari-offscreen-video-black" lang="en" >}}), I mentioned a clue that came from Chrome. To explain it, I need to return to Gecko's early tests of recording across macOS Spaces.
 
-Back then, switching away from Chrome's Space mainly caused sparse picture updates. After introducing [Pulse](/posts/gecko-adaptive-pulse-design/) (in Chinese), I could capture continuously changing video frames.
+Back then, switching away from Chrome's Space mainly caused sparse picture updates. After introducing [Pulse]({{< relref path="/posts/gecko-adaptive-pulse-design" lang="en" >}}), I could capture continuously changing video frames.
 
 Later, compatibility testing revealed black video in Safari while offscreen. Remembering that Chrome had worked, I returned to Chrome for comparison—and found that it now turned black too.
 
@@ -82,7 +83,7 @@ If the launch flag was the key condition, adding it should restore the earlier p
 
 Both runs used the same capture and Pulse implementation and the same frame-number video; Chrome's launch mode changed. The Chrome version was **156.0.8078.81**.
 
-The footage came from the reference video used in my [recording automation work](/posts/gecko-recording-test-automation/) (in Chinese). Each frame contained a decodable source-frame ID, allowing me to measure which video content arrived rather than just counting callbacks.
+The footage came from the reference video used in my [recording automation work]({{< relref path="/posts/gecko-recording-test-automation" lang="en" >}}). Each frame contained a decodable source-frame ID, allowing me to measure which video content arrived rather than just counting callbacks.
 
 Pulse was a transparent Metal window, 1×1 logical point, in the capture process. While on, it redrew the same pixels at about 30 Hz; while off, it did not continuously redraw. The captured target was on another Space, in macOS native fullscreen mode.
 
@@ -398,6 +399,8 @@ Treating continuous off-Space updates as `good` and stopped updates (freeze or b
 This aligns directly with the source analysis above. Prior to `r1582742`, when manual occlusion detection was disabled, `WebContentsViewCocoa` disabled *all* occlusion detection—including OS-provided occlusion detection—so switching Spaces did not mark `WebContents` as `OCCLUDED` and external ScreenCaptureKit window captures continued receiving updated video frames. Starting at `r1582742`, OS occlusion detection is always initialized, which activates the `UpdateWebContentsVisibility` → `OnPageHidden` → `VideoFrameSubmitter` path documented earlier.
 
 The single-commit bisect result has been posted back to `media-dev` and [Chromium #584503585](https://issues.chromium.org/issues/584503585) for the `ScreenCapture` and macOS occlusion owners to review.
+
+**Follow-up (2026-12-15):** Bryan Oltman, the author of `r1582742`, confirmed the bisect result in [`#11`](https://issues.chromium.org/issues/584503585#comment11) and explained that globally disabling occlusion detection on macOS 26+ carries unacceptable performance and resource costs. He also tested AppKit's `-[NSWindow hasActiveWindowSharingSession]` (documented for SharePlay) and observed that macOS flips it back to `NO` when switching Spaces, even while external capture continues. Given the lack of a reliable cross-Space external-capture signal on macOS, Dale Curtis noted in [`#13`](https://issues.chromium.org/issues/584503585#comment13) that `--disable-backgrounding-occluded-windows` is probably still necessary for external recorders, and `Chromium #584503585` was closed as `Won't Fix (Infeasible)`. For the full upstream follow-up across Chromium and WebKit, see [From "Can't Reproduce" to Official Follow-Up: Finding a macOS Off-Space Screen Recording Bug]({{< relref path="/posts/macos-offscreen-capture-gap-chromium-webkit" lang="en" >}}).
 
 ## What finally broke the deadlock
 

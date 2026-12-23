@@ -1,6 +1,7 @@
 ---
 title: "Mac 跨桌面录屏，为什么 Safari 视频会黑屏"
 date: 2026-11-13T15:05:08+08:00
+lastmod: 2026-12-23T12:15:00+08:00
 draft: false
 slug: "safari-offscreen-video-black"
 description: "从 Safari 跨桌面录屏的视频黑屏现象出发，通过本地网页、OBS 对照、四种 Canvas 实验及 WebKit 源码，逐步定位可见性如何影响视频呈现。"
@@ -540,6 +541,10 @@ SCK 回调和文件写入仍可以持续，所以帧数增加、文件正常保�
 Pulse 能改善离屏供帧，但不能修改 Safari 内部的媒体可见性。前面的外部截图实验也没有恢复视频。因此，原因虽然已经定位，仍未找到无需 Safari 配合、可由 Gecko 直接启用的通用修复入口。
 
 相关复现材料已经提交到 [WebKit #331092](https://bugs.webkit.org/show_bug.cgi?id=331092)，并补充到 Apple Feedback **FB25368989**。
+
+### 更新（2026-12-23）：WebKit 工程师开始研究正式修复
+
+`WebKit #331092` 随后同步进了 Apple 内部追踪（`rdar://193106428`）。结合 Chromium `#584503585` 定位到的 macOS 跨 Space 外部捕获信号限制，在 WebKit 公开 Slack 的 `#dev` 频道（[讨论串](https://webkit.slack.com/archives/CU64U6FDW/p1797407993621239)）沟通后，Apple WebKit 媒体团队的 Jer Noble 推测 `WKWebView` 切离 Space 后可能因不可见而释放视频解码器，同时认可“捕获窗口并切到非可见 Space”的使用场景；Eric Carlson 也表示团队正在研究针对这一场景的正式修复方案。完整推进过程见 [《从“无法复现”到官方跟进：我发现了一个 macOS 跨桌面录屏 Bug》](/posts/macos-offscreen-capture-gap-chromium-webkit/)。
 
 ## 线索来自另一个浏览器
 

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1376px; height: 768px; overflow: hidden; }
+  body {
+    font-family: "SF Pro Display", "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #171717;
+    background:
+      radial-gradient(1100px 620px at 50% 16%, #fefdfa 0%, #f8f5ed 55%, #f1ede2 100%);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .stage { position: relative; width: 1376px; height: 768px; }
+  .header {
+    position: absolute; top: 38px; left: 46px; right: 46px; text-align: center;
+  }
+  .title {
+    font-size: 36px; line-height: 1.18; font-weight: 700; letter-spacing: -0.3px; color: #141414;
+  }
+  .subtitle {
+    margin-top: 10px; font-size: 17.5px; line-height: 1.35; color: #5a554c;
+  }
+
+  .panel {
+    position: absolute; top: 156px; height: 556px;
+    background: #ffffff; border: 1px solid #e6e1d5; border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(70, 55, 30, 0.07), 0 1px 0 rgba(255,255,255,0.9) inset;
+    display: flex; flex-direction: column; overflow: hidden; z-index: 1;
+  }
+  .panel::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--accent);
+  }
+  .left { left: 46px; width: 300px; padding: 26px 22px 22px; --accent: #2f7d5b; }
+  .center {
+    left: 422px; width: 414px; padding: 26px 22px 22px;
+    background: linear-gradient(180deg, #fffdf9 0%, #fdf7ec 100%);
+    border: 1px solid #e8d8be;
+    --accent: #b47718;
+  }
+
+  .right-card {
+    position: absolute; left: 924px; width: 406px;
+    background: #ffffff; border: 1px solid #e6e1d5; border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(70, 55, 30, 0.07), 0 1px 0 rgba(255,255,255,0.9) inset;
+    padding: 20px 22px 18px; display: flex; flex-direction: column; overflow: hidden; z-index: 1;
+  }
+  .right-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--accent);
+  }
+  .rc-top { top: 156px; height: 266px; --accent: #b84233; }
+  .rc-bot { top: 446px; height: 266px; --accent: #2f6f9f; }
+
+  .kicker {
+    display: inline-flex; align-items: center; align-self: flex-start;
+    height: 26px; padding: 0 10px; border-radius: 13px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.3px;
+    background: var(--tag-bg); color: var(--tag-fg);
+  }
+  .left .kicker { --tag-bg: #e2f2e9; --tag-fg: #1d6446; }
+  .center .kicker { --tag-bg: #f8e8cb; --tag-fg: #855510; }
+  .rc-top .kicker { --tag-bg: #fbe6e3; --tag-fg: #9a3023; }
+  .rc-bot .kicker { --tag-bg: #e1eef8; --tag-fg: #1f5c89; }
+
+  .p-title { margin-top: 12px; font-size: 22px; line-height: 1.25; font-weight: 700; color: #161616; }
+  .rc-title { margin-top: 9px; font-size: 20px; line-height: 1.22; font-weight: 700; color: #161616; }
+
+  .subcard {
+    margin-top: 15px; border-radius: 8px; padding: 13px 15px;
+    background: #f5f2ea; border: 1px solid #e8e2d5;
+  }
+  .center .subcard { background: #ffffff; border: 1px solid #eadcc6; margin-top: 15px; }
+  .center .subcard.warn { background: #fff6f4; border: 1.5px dashed #d67668; }
+
+  .mono {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.38; color: #202020; word-break: break-word;
+  }
+  .desc { margin-top: 7px; font-size: 14px; line-height: 1.44; color: #3a3a3a; }
+  .desc strong { color: #141414; font-weight: 700; }
+  .desc code {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px; background: #f2efe7; padding: 1px 5px; border-radius: 4px; color: #222;
+  }
+
+  .note-box {
+    margin-top: auto; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.42;
+  }
+  .left .note-box { background: #eff8f2; border: 1px solid #c5e2d0; color: #1d573d; }
+  .center .note-box { background: #f8ebcf; border: 1px solid #e5cb98; color: #5c3d0c; font-weight: 600; }
+
+  .rc-line { margin-top: 9px; font-size: 13.8px; line-height: 1.44; color: #2d2d2d; }
+  .rc-sub { margin-top: 7px; font-size: 12.8px; line-height: 1.4; color: #5a5a5a; }
+  .badge {
+    margin-top: auto; align-self: flex-start;
+    display: inline-flex; align-items: center; height: 32px; padding: 0 11px; border-radius: 7px;
+    font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  }
+  .badge.red { background: #fbe6e3; color: #9a3023; border: 1px solid #eec5bf; }
+  .badge.blue { background: #e1eef8; color: #1f5c89; border: 1px solid #c3dced; }
+
+  .arrows { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+  .arrow-label {
+    position: absolute; font-size: 11.5px; font-weight: 600; padding: 3px 7px; border-radius: 5px;
+    white-space: nowrap; z-index: 6; transform: translateX(-50%);
+  }
+  .al-left { left: 384px; top: 394px; background: #edf7f1; color: #1d6446; border: 1px solid #c5e2d0; }
+  .al-right { left: 867px; top: 394px; background: #fdf3df; color: #855510; border: 1px solid #e7cf9e; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="header">
+    <div class="title">The Cross-Space Signal Gap in macOS Window Capture</div>
+    <div class="subtitle">When a browser window leaves the active Space, external ScreenCaptureKit capture meets browser visibility throttling</div>
+  </div>
+
+  <svg class="arrows" width="1376" height="768" viewBox="0 0 1376 768">
+    <defs>
+      <marker id="ah-green" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 Z" fill="#2f7d5b"/>
+      </marker>
+      <marker id="ah-amber" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+        <path d="M0 0 L9 4.5 L0 9 Z" fill="#b47718"/>
+      </marker>
+    </defs>
+    <path d="M346 434 H415" stroke="#2f7d5b" stroke-width="2.5" fill="none" marker-end="url(#ah-green)"/>
+    <path d="M836 434 H898" stroke="#b47718" stroke-width="2.5" fill="none"/>
+    <path d="M898 289 V579 M898 289 H917 M898 579 H917" stroke="#b47718" stroke-width="2.5" fill="none" stroke-linejoin="round" marker-end="url(#ah-amber)"/>
+  </svg>
+
+  <div class="arrow-label al-left">Active stream</div>
+  <div class="arrow-label al-right">Occluded</div>
+
+  <section class="panel left">
+    <span class="kicker">1. External Recorder</span>
+    <div class="p-title">Gecko / ScreenCaptureKit</div>
+
+    <div class="subcard">
+      <div class="mono">SCContentFilter(<br>&nbsp;&nbsp;desktopIndependentWindow:)</div>
+      <div class="desc">WWDC22 notes single-window capture is display and Space independent</div>
+    </div>
+
+    <div class="subcard">
+      <div class="desc"><strong>Observed:</strong> Window chrome and app audio continue recording smoothly off-Space</div>
+    </div>
+
+    <div class="note-box">
+      Holds only a window reference; no public API notifies the target browser that capture is active
+    </div>
+  </section>
+
+  <section class="panel center">
+    <span class="kicker">2. macOS Platform Layer</span>
+    <div class="p-title">WindowServer / AppKit</div>
+
+    <div class="subcard">
+      <div class="mono">NSWindow.occlusionState</div>
+      <div class="desc">Drops <code>.visible</code> once moved to another Space, signaling occlusion to the browser</div>
+    </div>
+
+    <div class="subcard warn">
+      <div class="mono">-[NSWindow hasActiveWindowSharingSession]</div>
+      <div class="desc">Documented for SharePlay; tested by Bryan Oltman: <strong>flips back to NO off-Space</strong> even while external capture runs</div>
+    </div>
+
+    <div class="note-box">
+      Gap: No reliable public API lets background browsers distinguish unwatched windows from externally captured ones
+    </div>
+  </section>
+
+  <section class="right-card rc-top">
+    <span class="kicker">3A. Chrome / Chromium</span>
+    <div class="rc-title">Stops Submitting &amp; Clears Video</div>
+    <div class="rc-line"><span class="mono">r1582742</span> restores native occlusion detection, triggering <span class="mono">OnPageHidden</span> and <span class="mono">SubmitEmptyFrame()</span> (~500 ms)</div>
+    <div class="rc-sub">Internal <span class="mono">tabCapture</span> uses <span class="mono">IsBeingCaptured()</span>; external capture still relies on <span class="mono">--disable-backgrounding-occluded-windows</span></div>
+    <div class="badge red">Chromium #584503585: Won't Fix (Infeasible)</div>
+  </section>
+
+  <section class="right-card rc-bot">
+    <span class="kicker">3B. Safari / WebKit</span>
+    <div class="rc-title">Hides Layer &amp; Tears Down Decoder</div>
+    <div class="rc-line"><span class="mono">setPageIsVisible(false)</span> hides <span class="mono">m_videoLayer</span>; Jer Noble noted <span class="mono">WKWebView</span> likely tears down its video decoder off-Space</div>
+    <div class="rc-sub">External recorders cannot inject <span class="mono">drawImage()</span> into arbitrary third-party websites</div>
+    <div class="badge blue">WebKit #331092 / rdar://193106428: Investigating Fix</div>
+  </section>
+</div>
+</body>
+</html>
