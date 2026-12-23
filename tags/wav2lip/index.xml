@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Wav2Lip on 流动</title>
+		<link>https://liudon.com/tags/wav2lip/</link>
+		<description>Recent content in Wav2Lip on 流动</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/tags/wav2lip/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>2026 开源对口型视频方案实测：Wav2Lip、VideoReTalking、MuseTalk 对比</title>
+				<link>https://liudon.com/posts/lip-sync-video-synthesis-comparison/</link>
+				<pubDate>Wed, 17 Jun 2026 15:45:03 +0800</pubDate>
+				<guid>https://liudon.com/posts/lip-sync-video-synthesis-comparison/</guid>
+				<description>RTX 4090 实测对比 Wav2Lip、VideoReTalking 与 MuseTalk 三大开源对口型视频合成方案，附部署步骤、推理速度、画面效果对比与选型结论（MuseTalk 综合最优）。</description>
+			</item>
+	</channel>
+</rss>

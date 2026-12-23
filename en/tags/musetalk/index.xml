@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>MuseTalk on Liudon</title>
+		<link>https://liudon.com/en/tags/musetalk/</link>
+		<description>Recent content in MuseTalk on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/musetalk/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>2026 Open-Source Lip-Sync Benchmark: Wav2Lip vs Video-ReTalking vs MuseTalk</title>
+				<link>https://liudon.com/en/posts/lip-sync-video-synthesis-comparison/</link>
+				<pubDate>Wed, 17 Jun 2026 15:45:03 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/lip-sync-video-synthesis-comparison/</guid>
+				<description>Hands-on RTX 4090 benchmark comparing Wav2Lip (Easy-Wav2Lip + GFPGAN), Video-ReTalking, and MuseTalk — with setup steps, inference speed, video samples, and why MuseTalk leads overall.</description>
+			</item>
+	</channel>
+</rss>

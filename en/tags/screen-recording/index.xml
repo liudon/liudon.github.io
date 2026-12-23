@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Screen Recording on Liudon</title>
+		<link>https://liudon.com/en/tags/screen-recording/</link>
+		<description>Recent content in Screen Recording on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 20 Nov 2026 14:50:08 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/screen-recording/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Designing Automated Audio-Video Sync Tests for Gecko</title>
+				<link>https://liudon.com/en/posts/gecko-recording-av-sync/</link>
+				<pubDate>Fri, 20 Nov 2026 14:50:08 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-recording-av-sync/</guid>
+				<description>Adding automated audio-video sync measurement to Gecko&#39;s test suite: paired 1760 Hz / 80-bit markers, offset &amp; drift baselines, and frozen gates.</description>
+			</item>
+			<item>
+				<title>Designing Automated Screen-Recording Tests for Gecko</title>
+				<link>https://liudon.com/en/posts/gecko-recording-test-automation/</link>
+				<pubDate>Wed, 11 Nov 2026 11:48:56 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-recording-test-automation/</guid>
+				<description>End-to-end automated verification for macOS ScreenCaptureKit recording: 80-bit framecode reference video, Space-switching runner, and MP4 probing.</description>
+			</item>
+			<item>
+				<title>From Experiment to Recording: Designing Gecko&#39;s Adaptive Pulse</title>
+				<link>https://liudon.com/en/posts/gecko-adaptive-pulse-design/</link>
+				<pubDate>Tue, 10 Nov 2026 10:00:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-adaptive-pulse-design/</guid>
+				<description>Evolving a 64×64 test window into a 1×1 transparent Adaptive Pulse in Metal to keep ScreenCaptureKit frames flowing across macOS Spaces.</description>
+			</item>
+			<item>
+				<title>Screen Recording Nearly Freezes After Switching Desktops</title>
+				<link>https://liudon.com/en/posts/screencapturekit-cross-space-freeze/</link>
+				<pubDate>Mon, 09 Nov 2026 16:11:41 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/screencapturekit-cross-space-freeze/</guid>
+				<description>Debugging severe ScreenCaptureKit frame drops across macOS Spaces: isolating capture vs. AVAssetWriter, testing OBS, and finding the Pulse clue.</description>
+			</item>
+	</channel>
+</rss>

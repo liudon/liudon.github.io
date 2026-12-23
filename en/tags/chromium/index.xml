@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Chromium on Liudon</title>
+		<link>https://liudon.com/en/tags/chromium/</link>
+		<description>Recent content in Chromium on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 23 Dec 2026 12:42:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/chromium/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>From &#34;Can&#39;t Reproduce&#34; to Official Follow-Up: Finding a macOS Off-Space Screen Recording Bug</title>
+				<link>https://liudon.com/en/posts/macos-offscreen-capture-gap-chromium-webkit/</link>
+				<pubDate>Wed, 23 Dec 2026 12:42:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/macos-offscreen-capture-gap-chromium-webkit/</guid>
+				<description>Off-Space black video in ScreenCaptureKit: from Chromium&#39;s &#34;Can&#39;t Reproduce&#34; and 17-step bisect to r1582742 to WebKit engineers investigating a fix.</description>
+			</item>
+			<item>
+				<title>Why Chrome Videos Go Black in ScreenCaptureKit Recordings When Switching macOS Spaces</title>
+				<link>https://liudon.com/en/posts/chrome-offscreen-video-black/</link>
+				<pubDate>Fri, 13 Nov 2026 15:05:09 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/chrome-offscreen-video-black/</guid>
+				<description>Why did Chrome window recording work across macOS Spaces, then start showing black video? A forgotten launch flag, Pulse comparisons, Chromium source, and a media trace reveal suppressed video submission while decoding continues.</description>
+			</item>
+	</channel>
+</rss>

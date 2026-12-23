@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>AVFoundation on Liudon</title>
+		<link>https://liudon.com/en/tags/avfoundation/</link>
+		<description>Recent content in AVFoundation on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Mon, 16 Nov 2026 14:25:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/avfoundation/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>The Recording Stopped, but Three Seconds of Audio Were Missing</title>
+				<link>https://liudon.com/en/posts/gecko-stop-audio-tail/</link>
+				<pubDate>Mon, 16 Nov 2026 14:25:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-stop-audio-tail/</guid>
+				<description>Fixing a 2.94-second audio tail gap after stopping dual ScreenCaptureKit streams by cutting off sample admission on a shared serial queue.</description>
+			</item>
+	</channel>
+</rss>

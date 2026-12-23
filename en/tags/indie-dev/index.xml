@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Indie Dev on Liudon</title>
+		<link>https://liudon.com/en/tags/indie-dev/</link>
+		<description>Recent content in Indie Dev on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 23 Dec 2026 12:15:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/indie-dev/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Gecko: Building a Mac Screen &amp; App Audio Recorder</title>
+				<link>https://liudon.com/en/posts/gecko-macos-app-recorder/</link>
+				<pubDate>Mon, 09 Nov 2026 11:42:14 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-macos-app-recorder/</guid>
+				<description>From capturing an app&#39;s audio and video to building Gecko, a macOS menu-bar recorder powered by ScreenCaptureKit and AVFoundation.</description>
+			</item>
+	</channel>
+</rss>

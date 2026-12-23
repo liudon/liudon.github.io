@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>VoxCPM on 流动</title>
+		<link>https://liudon.com/tags/voxcpm/</link>
+		<description>Recent content in VoxCPM on 流动</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/tags/voxcpm/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>2026 开源音色克隆实测对比：VoxCPM、CosyVoice、Fish Speech 等 5 大方案</title>
+				<link>https://liudon.com/posts/voice-cloning-solution-comparison/</link>
+				<pubDate>Mon, 18 May 2026 15:19:23 +0800</pubDate>
+				<guid>https://liudon.com/posts/voice-cloning-solution-comparison/</guid>
+				<description>RTX 4090 同环境部署实测 IndexTTS-2、CosyVoice、GPT-SoVITS、Fish Speech 与 VoxCPM 五大开源音色克隆方案，附真实音频试听对比、合成耗时（最快 7 秒）与选型建议。</description>
+			</item>
+	</channel>
+</rss>

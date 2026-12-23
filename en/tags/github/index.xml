@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Github on Liudon</title>
+		<link>https://liudon.com/en/tags/github/</link>
+		<description>Recent content in Github on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/github/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How to Use Google Indexing API to Speed Up Blog Indexing with GitHub Actions</title>
+				<link>https://liudon.com/en/posts/how-to-use-google-indexing-api-to-speed-up-blog-indexing/</link>
+				<pubDate>Fri, 27 Oct 2023 19:32:24 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/how-to-use-google-indexing-api-to-speed-up-blog-indexing/</guid>
+				<description>Step-by-step guide to setting up the Google Web Search Indexing API with a service account, Google Search Console, and GitHub Actions to notify Google automatically on every blog deploy.</description>
+			</item>
+			<item>
+				<title>How to Scrape Weibo on a Schedule Using GitHub Actions</title>
+				<link>https://liudon.com/en/posts/using-github-actions-to-schedule-weibo-scraping/</link>
+				<pubDate>Sat, 07 Oct 2023 13:17:57 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/using-github-actions-to-schedule-weibo-scraping/</guid>
+				<description>Build a serverless Weibo scraper with GitHub Actions cron workflows and shell scripts to automatically archive Weibo posts into a Git repository.</description>
+			</item>
+	</channel>
+</rss>

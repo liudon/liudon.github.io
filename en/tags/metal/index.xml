@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Metal on Liudon</title>
+		<link>https://liudon.com/en/tags/metal/</link>
+		<description>Recent content in Metal on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 10 Nov 2026 10:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/metal/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>From Experiment to Recording: Designing Gecko&#39;s Adaptive Pulse</title>
+				<link>https://liudon.com/en/posts/gecko-adaptive-pulse-design/</link>
+				<pubDate>Tue, 10 Nov 2026 10:00:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-adaptive-pulse-design/</guid>
+				<description>Evolving a 64×64 test window into a 1×1 transparent Adaptive Pulse in Metal to keep ScreenCaptureKit frames flowing across macOS Spaces.</description>
+			</item>
+	</channel>
+</rss>

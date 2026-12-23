@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Voice-Cloning on Liudon</title>
+		<link>https://liudon.com/en/tags/voice-cloning/</link>
+		<description>Recent content in Voice-Cloning on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/voice-cloning/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>2026 Open-Source Voice Cloning Benchmark: 5 TTS Models Tested on RTX 4090</title>
+				<link>https://liudon.com/en/posts/voice-cloning-solution-comparison/</link>
+				<pubDate>Mon, 18 May 2026 15:19:23 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/voice-cloning-solution-comparison/</guid>
+				<description>Hands-on RTX 4090 benchmark of IndexTTS-2, CosyVoice, GPT-SoVITS, Fish Speech, and VoxCPM — with deployment steps, audio samples, synthesis latency (down to 7s), and selection advice.</description>
+			</item>
+	</channel>
+</rss>
