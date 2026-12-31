@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>独立开发 on 流动</title>
+		<link>https://liudon.com/tags/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91/</link>
+		<description>Recent content in 独立开发 on 流动</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 17:45:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/tags/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>切出惊喜（SliceJoy）：藏在果冻里的惊喜</title>
+				<link>https://liudon.com/posts/slicejoy/</link>
+				<pubDate>Wed, 30 Dec 2026 17:45:00 +0800</pubDate>
+				<guid>https://liudon.com/posts/slicejoy/</guid>
+				<description>做了一个把照片、视频和悄悄话藏进果冻里的轻量互动小工具 SliceJoy：亲手切开揭晓画面，支持本地导出 MP4 与 24 小时好友分享链接。</description>
+			</item>
+			<item>
+				<title>Gecko：我做了一个 Mac 应用录制工具</title>
+				<link>https://liudon.com/posts/gecko-macos-app-recorder/</link>
+				<pubDate>Mon, 09 Nov 2026 11:42:14 +0800</pubDate>
+				<guid>https://liudon.com/posts/gecko-macos-app-recorder/</guid>
+				<description>从录制指定应用的声音和画面开始，折腾出一个基于 ScreenCaptureKit 的 Mac 菜单栏工具 Gecko。</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>切出惊喜 on 流动</title>
+		<link>https://liudon.com/tags/%E5%88%87%E5%87%BA%E6%83%8A%E5%96%9C/</link>
+		<description>Recent content in 切出惊喜 on 流动</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 30 Dec 2026 17:45:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/tags/%E5%88%87%E5%87%BA%E6%83%8A%E5%96%9C/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>切出惊喜（SliceJoy）：藏在果冻里的惊喜</title>
+				<link>https://liudon.com/posts/slicejoy/</link>
+				<pubDate>Wed, 30 Dec 2026 17:45:00 +0800</pubDate>
+				<guid>https://liudon.com/posts/slicejoy/</guid>
+				<description>做了一个把照片、视频和悄悄话藏进果冻里的轻量互动小工具 SliceJoy：亲手切开揭晓画面，支持本地导出 MP4 与 24 小时好友分享链接。</description>
+			</item>
+	</channel>
+</rss>

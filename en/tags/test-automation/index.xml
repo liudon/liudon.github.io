@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Test Automation on Liudon</title>
+		<link>https://liudon.com/en/tags/test-automation/</link>
+		<description>Recent content in Test Automation on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 20 Nov 2026 14:50:08 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/test-automation/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Designing Automated Audio-Video Sync Tests for Gecko</title>
+				<link>https://liudon.com/en/posts/gecko-recording-av-sync/</link>
+				<pubDate>Fri, 20 Nov 2026 14:50:08 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-recording-av-sync/</guid>
+				<description>Adding automated audio-video sync measurement to Gecko&#39;s test suite: paired 1760 Hz / 80-bit markers, offset &amp; drift baselines, and frozen gates.</description>
+			</item>
+			<item>
+				<title>Designing Automated Screen-Recording Tests for Gecko</title>
+				<link>https://liudon.com/en/posts/gecko-recording-test-automation/</link>
+				<pubDate>Wed, 11 Nov 2026 11:48:56 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-recording-test-automation/</guid>
+				<description>End-to-end automated verification for macOS ScreenCaptureKit recording: 80-bit framecode reference video, Space-switching runner, and MP4 probing.</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>MacOS on Liudon</title>
+		<link>https://liudon.com/en/tags/macos/</link>
+		<description>Recent content in MacOS on Liudon</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 23 Dec 2026 12:42:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/en/tags/macos/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>From &#34;Can&#39;t Reproduce&#34; to Official Follow-Up: Finding a macOS Off-Space Screen Recording Bug</title>
+				<link>https://liudon.com/en/posts/macos-offscreen-capture-gap-chromium-webkit/</link>
+				<pubDate>Wed, 23 Dec 2026 12:42:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/macos-offscreen-capture-gap-chromium-webkit/</guid>
+				<description>Off-Space black video in ScreenCaptureKit: from Chromium&#39;s &#34;Can&#39;t Reproduce&#34; and 17-step bisect to r1582742 to WebKit engineers investigating a fix.</description>
+			</item>
+			<item>
+				<title>When Start, Cancel, and Stop Collide: Managing Gecko&#39;s Recording Sessions</title>
+				<link>https://liudon.com/en/posts/gecko-recording-session-management/</link>
+				<pubDate>Fri, 27 Nov 2026 08:38:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-recording-session-management/</guid>
+				<description>Managing macOS screen-recording lifecycles across uncancelable async setup, concurrent stop races, and real MP4 checks using Swift actors.</description>
+			</item>
+			<item>
+				<title>Designing Automated Audio-Video Sync Tests for Gecko</title>
+				<link>https://liudon.com/en/posts/gecko-recording-av-sync/</link>
+				<pubDate>Fri, 20 Nov 2026 14:50:08 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-recording-av-sync/</guid>
+				<description>Adding automated audio-video sync measurement to Gecko&#39;s test suite: paired 1760 Hz / 80-bit markers, offset &amp; drift baselines, and frozen gates.</description>
+			</item>
+			<item>
+				<title>The Recording Stopped, but Three Seconds of Audio Were Missing</title>
+				<link>https://liudon.com/en/posts/gecko-stop-audio-tail/</link>
+				<pubDate>Mon, 16 Nov 2026 14:25:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-stop-audio-tail/</guid>
+				<description>Fixing a 2.94-second audio tail gap after stopping dual ScreenCaptureKit streams by cutting off sample admission on a shared serial queue.</description>
+			</item>
+			<item>
+				<title>Why One Diagnostic Log Stalled Recording for Fifteen Seconds</title>
+				<link>https://liudon.com/en/posts/gecko-logging-performance-investigation/</link>
+				<pubDate>Mon, 16 Nov 2026 13:20:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-logging-performance-investigation/</guid>
+				<description>A diagnostic log call stalled macOS recording for 15 seconds via sync NotificationCenter delivery and CAMetalLayer.nextDrawable waits on main.</description>
+			</item>
+			<item>
+				<title>Why Chrome Videos Go Black in ScreenCaptureKit Recordings When Switching macOS Spaces</title>
+				<link>https://liudon.com/en/posts/chrome-offscreen-video-black/</link>
+				<pubDate>Fri, 13 Nov 2026 15:05:09 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/chrome-offscreen-video-black/</guid>
+				<description>Why did Chrome window recording work across macOS Spaces, then start showing black video? A forgotten launch flag, Pulse comparisons, Chromium source, and a media trace reveal suppressed video submission while decoding continues.</description>
+			</item>
+			<item>
+				<title>Why Safari Videos Go Black in ScreenCaptureKit Recordings When Switching macOS Spaces</title>
+				<link>https://liudon.com/en/posts/safari-offscreen-video-black/</link>
+				<pubDate>Fri, 13 Nov 2026 15:05:08 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/safari-offscreen-video-black/</guid>
+				<description>Why does Safari video turn black in a Mac window recording after switching Spaces? Local video tests, OBS comparisons, Canvas experiments, WebKit source, and runtime logs reveal the visibility policy behind it.</description>
+			</item>
+			<item>
+				<title>Designing Automated Screen-Recording Tests for Gecko</title>
+				<link>https://liudon.com/en/posts/gecko-recording-test-automation/</link>
+				<pubDate>Wed, 11 Nov 2026 11:48:56 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-recording-test-automation/</guid>
+				<description>End-to-end automated verification for macOS ScreenCaptureKit recording: 80-bit framecode reference video, Space-switching runner, and MP4 probing.</description>
+			</item>
+			<item>
+				<title>From Experiment to Recording: Designing Gecko&#39;s Adaptive Pulse</title>
+				<link>https://liudon.com/en/posts/gecko-adaptive-pulse-design/</link>
+				<pubDate>Tue, 10 Nov 2026 10:00:00 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-adaptive-pulse-design/</guid>
+				<description>Evolving a 64×64 test window into a 1×1 transparent Adaptive Pulse in Metal to keep ScreenCaptureKit frames flowing across macOS Spaces.</description>
+			</item>
+			<item>
+				<title>Screen Recording Nearly Freezes After Switching Desktops</title>
+				<link>https://liudon.com/en/posts/screencapturekit-cross-space-freeze/</link>
+				<pubDate>Mon, 09 Nov 2026 16:11:41 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/screencapturekit-cross-space-freeze/</guid>
+				<description>Debugging severe ScreenCaptureKit frame drops across macOS Spaces: isolating capture vs. AVAssetWriter, testing OBS, and finding the Pulse clue.</description>
+			</item>
+			<item>
+				<title>Gecko: Building a Mac Screen &amp; App Audio Recorder</title>
+				<link>https://liudon.com/en/posts/gecko-macos-app-recorder/</link>
+				<pubDate>Mon, 09 Nov 2026 11:42:14 +0800</pubDate>
+				<guid>https://liudon.com/en/posts/gecko-macos-app-recorder/</guid>
+				<description>From capturing an app&#39;s audio and video to building Gecko, a macOS menu-bar recorder powered by ScreenCaptureKit and AVFoundation.</description>
+			</item>
+	</channel>
+</rss>

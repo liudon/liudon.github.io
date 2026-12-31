@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Chromium on 流动</title>
+		<link>https://liudon.com/tags/chromium/</link>
+		<description>Recent content in Chromium on 流动</description>
+		<generator>Hugo</generator>
+		<language>zh-CN</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 23 Dec 2026 12:42:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://liudon.com/tags/chromium/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>从“无法复现”到官方跟进：我发现了一个 macOS 跨桌面录屏 Bug</title>
+				<link>https://liudon.com/posts/macos-offscreen-capture-gap-chromium-webkit/</link>
+				<pubDate>Wed, 23 Dec 2026 12:42:00 +0800</pubDate>
+				<guid>https://liudon.com/posts/macos-offscreen-capture-gap-chromium-webkit/</guid>
+				<description>开发 ScreenCaptureKit 跨桌面录屏工具时遇到 Chrome 与 Safari 黑屏。从 Chromium“无法复现”、17 步二分定位 r1582742 与 hasActiveWindowSharingSession 限制，到推动 WebKit 官方跟进修复。</description>
+			</item>
+			<item>
+				<title>Hermes Agent 容器重建后，Chromium 为什么无法启动？</title>
+				<link>https://liudon.com/posts/hermes-agent-chromium-singleton-lock/</link>
+				<pubDate>Tue, 01 Dec 2026 13:52:00 +0800</pubDate>
+				<guid>https://liudon.com/posts/hermes-agent-chromium-singleton-lock/</guid>
+				<description>Hermes Agent 升级重建容器后，持久卷上残留的 SingletonLock 导致 Chromium 拒绝启动。本文梳理从故障排查、判断链分析到停止路径清理的完整修复方案。</description>
+			</item>
+			<item>
+				<title>Mac 跨桌面录屏，为什么 Chrome 视频会黑屏</title>
+				<link>https://liudon.com/posts/chrome-offscreen-video-black/</link>
+				<pubDate>Fri, 13 Nov 2026 15:05:09 +0800</pubDate>
+				<guid>https://liudon.com/posts/chrome-offscreen-video-black/</guid>
+				<description>Mac 录制 Chrome 视频，为什么早期切换桌面正常，后来却黑屏？从一条被遗忘的启动参数出发，通过 Pulse 对照、Chromium 源码和媒体 trace，定位窗口遮挡如何抑制视频提交，并解释解码仍在继续时画面为何消失。</description>
+			</item>
+			<item>
+				<title>一次 browser_exec 调用背后：Hermes Agent 如何管理浏览器</title>
+				<link>https://liudon.com/posts/hermes-agent-browser-management/</link>
+				<pubDate>Sat, 07 Nov 2026 14:27:18 +0800</pubDate>
+				<guid>https://liudon.com/posts/hermes-agent-browser-management/</guid>
+				<description>从一次 browser_exec 调用出发，梳理 Hermes Agent 的浏览器来源选择、CDP 连接，以及 Docker 中 Chromium 的启动、进程复用、锁协调与生命周期管理。</description>
+			</item>
+	</channel>
+</rss>
