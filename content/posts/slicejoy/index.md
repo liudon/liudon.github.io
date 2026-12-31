@@ -30,12 +30,12 @@ keywords:
 
 在线制作：[https://slicejoy.liudon.org/](https://slicejoy.liudon.org/)
 
-内置了四套默认图，可以点击在线预览效果：
+内置了五套默认图，可以点击在线预览效果：
   - [新年快乐](https://slicejoy.liudon.org/demo/newyear)
   - [夏日海岸](https://slicejoy.liudon.org/demo/seaside)
   - [猫咪比心](https://slicejoy.liudon.org/demo/cat)
   - [生日快乐](https://slicejoy.liudon.org/demo/birthday)
-  - [星空月夜](https://slicejoy.liudon.xyz/demo/starry)
+  - [星空月夜](https://slicejoy.liudon.org/demo/starry)
 
 也可以直接看下面的效果视频。
 
